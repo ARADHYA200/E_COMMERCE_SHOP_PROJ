@@ -6,6 +6,7 @@ import { CartContext } from "../context/CartContext";
 import { WishlistContext } from "../context/WishlistContext";
 import { toast } from "react-toastify";
 import ProductCard from "../components/ProductCard";
+import OnlineComparisonModal from "../components/OnlineComparisonModal";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -192,7 +193,7 @@ const ProductDetails = () => {
                 Add to Cart
               </Button>
             )}
-
+            <OnlineComparisonModal productId={product._id} ourPrice={product.price} />
             <button
               onClick={() => {
                 if (!user) return toast.info("Login to wishlist");

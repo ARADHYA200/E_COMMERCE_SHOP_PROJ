@@ -1,10 +1,10 @@
-
 import { Link, useNavigate } from "react-router-dom";
 import {
   getCompareProducts,
   removeCompareProduct,
   clearCompareProducts,
 } from "../utils/productComparison";
+import InternalAIComparison from "../components/InternalAIComparison";
 
 const getPrice = (product) =>
   Number(product.price ?? product.sellingPrice ?? 0);
@@ -194,7 +194,7 @@ const CompareResults = () => {
           </tbody>
         </table>
       </div>
-
+      <InternalAIComparison products={products} />
       <p className="text-sm text-gray-500 dark:text-gray-400">
         Tip: On smaller screens, swipe horizontally to compare every product.
       </p>

@@ -15,7 +15,7 @@ import userRoutes from "./routes/userRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import coShopRoutes from "./routes/coShopRoutes.js";
 import priceAlertRoutes from "./routes/priceAlertRoutes.js";
-
+import comparisonRoutes from "./routes/comparisonRoutes.js";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 
@@ -75,6 +75,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/co-shop", coShopRoutes);
 app.use("/api/price-alerts", priceAlertRoutes);
+app.use("/api/compare", comparisonRoutes);
 
 // Health check
 app.get("/", (req, res) => {
